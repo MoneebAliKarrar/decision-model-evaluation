@@ -1,0 +1,20 @@
+{
+  "catalog": [
+    {"id": "room-a", "kind": "room", "name": "Fern Studio"},
+    {"id": "room-b", "kind": "room", "name": "Linen Hall"},
+    {"id": "item-a", "kind": "item", "name": "Blue Lamp", "context": "Fern Studio"},
+    {"id": "item-b", "kind": "item", "name": "Blue Lamp", "context": "Linen Hall"},
+    {"id": "item-c", "kind": "item", "name": "Oak Bench", "context": "Linen Hall"},
+    {"id": "item-d", "kind": "item", "name": "Paint Brush", "context": "Fern Studio"}
+  ],
+  "cases": [
+    {"id": "room-name", "query": "Find room Fern Studio", "kind": "room", "outcome": "select", "targets": ["room-a"]},
+    {"id": "item-name", "query": "Find item Oak Bench", "kind": "item", "outcome": "select", "targets": ["item-c"]},
+    {"id": "ambiguous", "query": "Find item Blue Lamp", "kind": "item", "outcome": "clarify", "targets": []},
+    {"id": "context", "query": "Find Blue Lamp in Linen Hall", "kind": "item", "outcome": "select", "targets": ["item-b"]},
+    {"id": "absent", "query": "Find item Silver Bowl", "kind": "item", "outcome": "no_match", "targets": []},
+    {"id": "pair", "query": "Find item Oak Bench and item Paint Brush", "kind": "item", "outcome": "multiple", "targets": ["item-c", "item-d"]},
+    {"id": "alias", "query": "Find item seat", "kind": "item", "outcome": "select", "targets": ["item-c"]},
+    {"id": "cross-kind", "query": "Find room Fern Studio and item Oak Bench", "kind": null, "outcome": "multiple", "targets": ["room-a", "item-c"]}
+  ]
+}
